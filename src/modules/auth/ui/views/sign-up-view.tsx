@@ -13,6 +13,8 @@ import{Form,FormControl, FormDescription, FormField, FormItem, FormLabel, FormMe
 import {Alert, AlertTitle} from "@/components/ui/alert";
 import{OctagonAlertIcon} from "lucide-react";
 import { authClient } from '@/lib/auth-client';
+import {FaGoogle,FaGithub} from "react-icons/fa";
+
 
 
 const formSchema = z.object({
@@ -39,12 +41,34 @@ export const SignUpView = () => {
         const error = authClient.signUp.email({
             name: data.name,
             email: data.email,
-            password: data.password
+            password: data.password,
+            callbackURL: "/"
+        },
+        {
+            onSuccess: () => {
+                router.push("/");
+                setPending(false);
+                
+            },
+            onError: ({error}) => {
+                setPending(false);
+                setError(error.message);
+            }
+        })
+    }
+
+    const onSocial = (provider: "github" | "google") => {
+        setError(null);
+        setPending(true);
+
+        const error = authClient.signIn.social({
+            provider: provider,
+            callbackURL: "/"
         },
         {
             onSuccess: () => {
                 setPending(false);
-                router.push("/");
+                
             },
             onError: ({error}) => {
                 setPending(false);
@@ -64,16 +88,25 @@ export const SignUpView = () => {
         },  
     })
   
+    let rotation = 0;
     function increaseSize(e: { target: any; }) {
         const el = e.target;
         el.style.transition = "transform 0.5s ease";
-        el.style.transform = "scale(1.3) rotate(45deg)";
+        el.style.transform = `scale(1.3) rotate(${rotation + 45}deg)`;
     }
 
     function resetSize(e: { target: any; }) {
         const el = e.target;
+        
         el.style.transition = "transform 0.5s ease";
-        el.style.transform = "scale(1) rotate(0deg)";
+        el.style.transform = `scale(1) rotate(${rotation}deg)`;
+    }
+
+    function onClick(e: { target: any; }) {
+        const el = e.target;
+        rotation += 180;
+        el.style.transition = "transform 0.5s ease";
+        el.style.transform = `scale(1.3) rotate(${rotation}deg)`;
     }
    
     return (
@@ -165,13 +198,13 @@ export const SignUpView = () => {
                                 </span>
                                  </div>
                                  <div className ="grid grid-cols-2 gap-4">
-                                    <Button disabled = {pending} variant = "outline" type = "button" className = "w-full">
+                                    <Button onClick={()=>{onSocial("google")
+                                    }}  disabled = {pending} variant = "outline" type = "button" className = "w-full">
                                         <img src = "google.svg" alt = "Image" className = "h-4 w-4" />
-                                        Google
                                     </Button>
-                                    <Button disabled = {pending} variant = "outline" type = "button" className = "w-full">
+                                    <Button onClick={()=>{onSocial("github")
+                                    }}  disabled = {pending} variant = "outline" type = "button" className = "w-full">
                                         <img src = "github.svg" alt = "Image" className = "h-4 w-4" />
-                                        Github
                                     </Button>
                                  </div>
                                  <div className = "text-center text-sm">
@@ -185,9 +218,9 @@ export const SignUpView = () => {
 
 
                     <div className = "bg-radial from-green-700 to-green-900 relative hidden md:flex flex-col gap-y-4 items-center justify-center"> 
-                        <img onMouseEnter={increaseSize}
+                        <img onClick = {onClick} onMouseEnter={increaseSize}
       onMouseLeave={resetSize} src = "logo.svg" alt = "Image" className = "h-23 w-23" />
-                        <p className = "text-2xl font-semi-bold text-white"> Hello-You</p>
+                        <p className = "text-2xl font-bold text-[#90EE90]"> Hello You</p>
                     </div>
 
                 </CardContent>
