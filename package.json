@@ -13,6 +13,8 @@
   "dependencies": {
     "@base-ui/react": "^1.2.0",
     "@better-auth/drizzle-adapter": "^1.5.3",
+    "@dicebear/collection": "^9.4.0",
+    "@dicebear/core": "^9.4.0",
     "@hookform/resolvers": "^5.2.2",
     "@neondatabase/serverless": "^1.0.0",
     "better-auth": "^1.5.3",
