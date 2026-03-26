@@ -13,9 +13,7 @@ const Page = async() => {
   if(!session){
     redirect("/sign-in");
   }
-
   return <p>{data.greeting}</p>
-  
   return (
     <HomeView/>
   )
