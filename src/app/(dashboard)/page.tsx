@@ -5,17 +5,14 @@ import { headers} from "next/headers"
 import { caller } from "@/trpc/server"
 
 const Page = async() => {
-  const data = await caller.hello({text : "mukul server"})
+  const data = await caller.agents.getMany();
   const session = await auth.api.getSession({
     headers: await headers(),
   })
-
   if(!session){
     redirect("/sign-in");
   }
-
-  return <p>{data.greeting}</p>
-  
+  //return <p>{data.greeting}</p>
   return (
     <HomeView/>
   )

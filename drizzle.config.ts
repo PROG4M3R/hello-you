@@ -1,5 +1,8 @@
-import 'dotenv/config';
+import dotenv from "dotenv";
+dotenv.config({ path: ".env" });
 import { defineConfig } from 'drizzle-kit';
+
+console.log("DB URL:", process.env.DATABASE_URL);
 
 export default defineConfig({
   out: './drizzle',
