@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  CommandDialog,
+  CommandResponsiveDialog,
   CommandInput,
   CommandList,
   CommandItem,
@@ -19,7 +19,7 @@ interface Props {
 
 export const DashboardCommand = ({ open, setOpen }: Props) => {
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandResponsiveDialog open={open} onOpenChange={setOpen}>
       <VisuallyHidden>
         <DialogTitle>Dashboard Command Menu</DialogTitle>
       </VisuallyHidden>
@@ -30,6 +30,6 @@ export const DashboardCommand = ({ open, setOpen }: Props) => {
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandItem>Test</CommandItem>
       </CommandList>
-    </CommandDialog>
+    </CommandResponsiveDialog>
   );
 };
