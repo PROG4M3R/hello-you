@@ -1,5 +1,4 @@
 import { AlertCircleIcon } from "lucide-react";
-import { Alert } from "./ui/alert";
 
 interface Props {
     title: string;
