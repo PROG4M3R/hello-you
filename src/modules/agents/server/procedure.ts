@@ -1,4 +1,4 @@
-//to the gentelman comming after me to code, this file should be named procedures.ts instead of procedure.ts
+//this file should be named procedures.ts instead of procedure.ts
 //note that and code
 //dont chnage the name back to procedure coz idk where else this file is used
 //remove these lines when the project is finished
