@@ -1,8 +1,14 @@
+//to the gentelman comming after me to code, this file should be named procedures.ts instead of procedure.ts
+//note that and code
+//dont chnage the name back to procedure coz idk where else this file is used
+//remove these lines when the project is finished
+
 import { db } from "@/db";
 import { agents } from "@/db/schema";
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
 import { agentsInsertSchema } from "../schemas";
 import { z } from "zod";
+
 import { count, and, desc, eq, getTableColumns, ilike, sql } from "drizzle-orm";
 import {
   DEFAULT_PAGE,
@@ -11,10 +17,12 @@ import {
   MIN_PAGE_SIZE,
 } from "@/constants";
 
+import { TRPCError } from "@trpc/server";
+
 export const agentsRouter = createTRPCRouter({
   getOne: protectedProcedure
     .input(z.object({ id: z.string() }))
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
       const [existingAgent] = await db
         .select({
           // TODO :CHANGE TO ACTUAL COUNT
@@ -22,7 +30,15 @@ export const agentsRouter = createTRPCRouter({
           ...getTableColumns(agents),
         })
         .from(agents)
-        .where(eq(agents.id, input.id));
+        .where(
+          and(eq(agents.id, input.id), eq(agents.userId, ctx.auth.user.id)),
+        );
+      if (!existingAgent) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Agent not found",
+        });
+      }
       return existingAgent;
     }),
   getMany: protectedProcedure

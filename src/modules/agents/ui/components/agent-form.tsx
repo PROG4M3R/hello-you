@@ -3,8 +3,8 @@ import { z } from "zod";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useTRPC } from "@/trpc/client";
-import { AgentGetOne } from "../../../types";
-import { agentsInsertSchema } from "../../../schemas";
+import { AgentGetOne } from "../../types";
+import { agentsInsertSchema } from "../../schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "@/components/ui/button";
