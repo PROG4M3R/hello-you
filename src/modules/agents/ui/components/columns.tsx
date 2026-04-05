@@ -1,11 +1,11 @@
 "use client";
-import { AgentGetOne } from "@/modules/agents/types";
+import { AgentsGetMany } from "@/modules/agents/types";
 import { ColumnDef } from "@tanstack/react-table";
 import { GeneratedAvatar } from "@/components/generated-avatar";
 import { CornerDownRightIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Video as VideoIcon } from "lucide-react";
-export const columns: ColumnDef<AgentGetOne>[] = [
+export const columns: ColumnDef<AgentsGetMany[number]>[] = [
   {
     accessorKey: "name",
     header: "Agent Name",
