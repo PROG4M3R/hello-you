@@ -17,6 +17,8 @@
     "@dicebear/core": "^9.4.0",
     "@hookform/resolvers": "^5.2.2",
     "@neondatabase/serverless": "^1.0.0",
+    "@stream-io/node-sdk": "^0.7.52",
+    "@stream-io/video-react-sdk": "^1.34.2",
     "@tanstack/react-query": "^5.91.3",
     "@tanstack/react-table": "^8.21.3",
     "@trpc/client": "^11.14.1",
