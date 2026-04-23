@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "dev:webhook": "ngrok http --url=overmoist-throatless-miller.ngrok-free.dev 3000"
   },
   "dependencies": {
     "@base-ui/react": "^1.2.0",
@@ -16,8 +17,10 @@
     "@dicebear/collection": "^9.4.0",
     "@dicebear/core": "^9.4.0",
     "@hookform/resolvers": "^5.2.2",
+    "@inngest/agent-kit": "^0.8.0",
     "@neondatabase/serverless": "^1.0.0",
     "@stream-io/node-sdk": "^0.7.52",
+    "@stream-io/openai-realtime-api": "^0.3.3",
     "@stream-io/video-react-sdk": "^1.34.2",
     "@tanstack/react-query": "^5.91.3",
     "@tanstack/react-table": "^8.21.3",
@@ -34,7 +37,9 @@
     "drizzle-orm": "^0.43.1",
     "embla-carousel-react": "^8.6.0",
     "humanize-duration": "^3.33.2",
+    "inngest": "^3.37.0",
     "input-otp": "^1.4.2",
+    "jsonl-parse-stringify": "^1.0.3",
     "lucide-react": "^0.577.0",
     "nanoid": "^5.1.7",
     "next": "^15.5.12",
